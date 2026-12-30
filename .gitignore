@@ -3,3 +3,4 @@ src/main/history/dependencies.xml
 org.openhab.io.yandexalice.iml
 licenses/
 /.idea/
+/.tmp

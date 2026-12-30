@@ -222,8 +222,7 @@ public class YandexService implements EventSubscriber, RegistryChangeListener<It
     @Override
     public void receive(Event event) {
         // TODO Action
-        // logger.debug("event {}, {}, {}, {}, {}", event.getPayload(), event.getSource(), event.getType(),
-        // event.getTopic(), event);
+        logger.debug("receive: type={} topic={}", event.getType(), event.getTopic());
         try {
             if (!action) {
                 ItemStateEvent ise = (ItemStateEvent) event;
