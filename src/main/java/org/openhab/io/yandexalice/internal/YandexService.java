@@ -179,7 +179,6 @@ public class YandexService implements EventSubscriber, RegistryChangeListener<It
 
     @Activate
     protected void activate(BundleContext context, Map<String, ?> config) {
-        logger.warn("Activate Config is {}", config);
         // if (config.get(CFG_TOKEN) != null) {
         // // yandexToken = config.get(CFG_TOKEN).toString();
         // }
@@ -199,7 +198,6 @@ public class YandexService implements EventSubscriber, RegistryChangeListener<It
 
     @Modified
     protected void modified(Map<String, ?> config) {
-        logger.warn("modified Config is {}", config);
         // if (config.get(CFG_TOKEN) != null) {
         // // yandexToken = config.get(CFG_TOKEN).toString();
         // }
