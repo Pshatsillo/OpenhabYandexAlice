@@ -399,7 +399,7 @@ public class YandexService implements EventSubscriber, RegistryChangeListener<It
     }
 
     public String getItemState(String json, @Nullable String header) {
-        YandexAliceJson aliceJson = new YandexAliceJson(Objects.requireNonNull(header));
+        YandexAliceJson aliceJson = new YandexAliceJson(Objects.requireNonNullElse(header, ""));
         try {
             JsonObject parseItem = JsonParser.parseString(json).getAsJsonObject();
             JsonArray dev = parseItem.getAsJsonArray("devices");
@@ -505,7 +505,7 @@ public class YandexService implements EventSubscriber, RegistryChangeListener<It
     public String getItemsList(@Nullable String header) {
         if (itemRegistry != null) {
             Collection<Item> itemsList = Objects.requireNonNull(itemRegistry).getItems();
-            YandexAliceJson json = new YandexAliceJson(Objects.requireNonNull(header));
+            YandexAliceJson json = new YandexAliceJson(Objects.requireNonNullElse(header, ""));
             json.setUserDevices(uuid);
             for (Item item : itemsList) {
                 if (item.hasTag("Yandex")) {
