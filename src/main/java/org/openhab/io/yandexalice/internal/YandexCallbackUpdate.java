@@ -16,10 +16,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeUnit;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
+import org.eclipse.jetty.client.BufferingResponseListener;
+import org.eclipse.jetty.client.BytesRequestContent;
 import org.eclipse.jetty.client.HttpClient;
-import org.eclipse.jetty.client.api.Result;
-import org.eclipse.jetty.client.util.BufferingResponseListener;
-import org.eclipse.jetty.client.util.StringContentProvider;
+import org.eclipse.jetty.client.Result;
 import org.eclipse.jetty.http.HttpHeader;
 import org.eclipse.jetty.http.HttpMethod;
 import org.slf4j.Logger;
@@ -49,13 +49,15 @@ public class YandexCallbackUpdate {
         String url = "https://dialogs.yandex.net/api/v1/skills/" + credit.getSkillID() + "/callback/state";
         logger.debug("UpdateCallback sending, json is {}", json);
         try {
-            httpClient.newRequest(url).method(HttpMethod.POST)
-                    .header(HttpHeader.AUTHORIZATION, "OAuth " + credit.getoAuth())
-                    .header(HttpHeader.CONTENT_TYPE, "application/json")
-                    .content(new StringContentProvider("application/json", json, StandardCharsets.UTF_8))
-                    .timeout(CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS).send(new BufferingResponseListener() {
+            byte[] contentBytes = json.getBytes(StandardCharsets.UTF_8);
+            httpClient.newRequest(url).method(HttpMethod.POST).headers(headers -> {
+                headers.put(HttpHeader.AUTHORIZATION, "OAuth " + credit.getoAuth());
+                headers.put(HttpHeader.CONTENT_TYPE, "application/json");
+                headers.put(HttpHeader.CONTENT_LENGTH, Integer.toString(contentBytes.length));
+            }).body(new BytesRequestContent(contentBytes)).timeout(CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                    .send(new BufferingResponseListener() {
                         @Override
-                        public void onComplete(Result result) {
+                        public void onComplete(@NonNullByDefault({}) Result result) {
                             if (result.isFailed()) {
                                 Throwable failure = result.getFailure();
                                 logger.error("Callback request failed: {}",

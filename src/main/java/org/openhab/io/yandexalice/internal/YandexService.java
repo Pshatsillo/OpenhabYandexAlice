@@ -21,8 +21,6 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-import javax.servlet.ServletException;
-
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
 import org.eclipse.jetty.client.HttpClient;
@@ -64,6 +62,8 @@ import org.openhab.core.types.State;
 import org.openhab.core.types.StateDescription;
 import org.openhab.core.types.StateDescriptionFragmentBuilder;
 import org.openhab.core.types.StateOption;
+import org.ops4j.pax.web.service.http.HttpService;
+import org.ops4j.pax.web.service.http.NamespaceException;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.Constants;
 import org.osgi.service.component.annotations.Activate;
@@ -71,14 +71,14 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Modified;
 import org.osgi.service.component.annotations.Reference;
-import org.osgi.service.http.HttpService;
-import org.osgi.service.http.NamespaceException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+
+import jakarta.servlet.ServletException;
 
 /**
  * This class starts communication between openhab and yandex.
@@ -123,7 +123,6 @@ public class YandexService implements EventSubscriber, RegistryChangeListener<It
             final @Reference ItemChannelLinkRegistry link) {
         this.httpClient = httpClientFactory.createHttpClient("yandexalice");
         this.httpService = httpService;
-        this.httpClient.setStopTimeout(0);
         this.httpClient.setMaxConnectionsPerDestination(200);
         this.httpClient.setConnectTimeout(30000);
         this.httpClient.setFollowRedirects(false);

@@ -14,15 +14,15 @@ package org.openhab.io.yandexalice.internal;
 
 import java.io.IOException;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.ws.rs.core.MediaType;
-
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.ws.rs.core.MediaType;
 
 /**
  * The {@link YandexAliceCallbackServlet} is responsible for creating things and thing
@@ -41,7 +41,8 @@ public class YandexAliceCallbackServlet extends HttpServlet {
     }
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    protected void doGet(@NonNullByDefault({}) HttpServletRequest req, @NonNullByDefault({}) HttpServletResponse resp)
+            throws IOException {
         logger.debug("Get servlet: {}", req.getPathInfo());
         resp.setContentType(MediaType.APPLICATION_JSON);
         resp.setCharacterEncoding("utf-8");
@@ -50,13 +51,15 @@ public class YandexAliceCallbackServlet extends HttpServlet {
     }
 
     @Override
-    protected void doHead(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    protected void doHead(@NonNullByDefault({}) HttpServletRequest req, @NonNullByDefault({}) HttpServletResponse resp)
+            throws ServletException, IOException {
         logger.debug("HEAD servlet");
         super.doHead(req, resp);
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    protected void doPost(@NonNullByDefault({}) HttpServletRequest req, @NonNullByDefault({}) HttpServletResponse resp)
+            throws IOException {
         logger.debug("POST servlet: {}", req.getRequestURI());
         String body = req.getReader().lines().reduce("", String::concat);
         logger.debug("POST request from Yandex: {}", body);

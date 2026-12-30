@@ -38,7 +38,7 @@ mvn clean install        # from this directory
 - `src/main/history/dependencies.xml` is a build-generated Karaf baseline — after a version bump the karaf plugin
   reports "Dependencies have changed"; delete the file and rebuild instead of hand-editing.
 - Output jar `target/org.openhab.io.yandexalice-*-SNAPSHOT.jar` is deployed manually to openHAB's `addons/` folder
-  (not published to the openHAB addon repo). User-facing docs live in the wiki: https://github.com/Pshatsillo/OpenhabYandexAlice/wiki
+  (not published to the openHAB addon repo). User-facing docs live in the wiki: <https://github.com/Pshatsillo/OpenhabYandexAlice/wiki>
 
 ## Architecture (not obvious from file names)
 
